@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Fashion - Telegram</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Специальный заголовок для Telegram -->
+    <!-- Шапка для главной страницы и корзины -->
+<div class="tg-header">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between">
+            <button class="btn btn-sm btn-outline-secondary tg-back-button" onclick="goBack()">
+                <i class="bi bi-arrow-left"></i>
+            </button>
+
+            <!-- Логотип по центру -->
+            <a href="/" class="navbar-logo">
+                <img src="https://hadiullin2001.pythonanywhere.com/static/images/logo.png"
+                     alt="Minimal Fashion"
+                     class="header-logo"
+                     onerror="this.src='https://hadiullin2001.pythonanywhere.com/photo_2025-08-30_12-39-03-removebg-preview.png'">
+            </a>
+
+            <!-- Пустой элемент для балансировки -->
+            <div class="tg-back-button" style="visibility: hidden;">
+                <i class="bi bi-arrow-left"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Основной контент -->
+    <div class="container mt-3">
+        <div class="row mb-3">
+            <div class="col-7">
+                <div class="input-group">
+                    <input type="text" class="form-control search-input" placeholder="Поиск..." id="searchInput">
+                    <button class="btn btn-outline-secondary" type="button">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="col-5">
+                <select class="form-select sort-select" id="sortSelect">
+                    <option selected>По умолчанию</option>
+                    <option>Цена: по возрастанию</option>
+                    <option>Цена: по убыванию</option>
+                    <option>Новинки</option>
+                </select>
+            </div>
+        </div>
+
+     <div class="categories-container" id="categories">
+    <button class="btn category-btn active">Все</button>
+
+    <button class="btn category-btn">Платья</button>
+
+    <button class="btn category-btn">Верх</button>
+
+    <button class="btn category-btn">Низ</button>
+
+    <button class="btn category-btn">Аксессуары</button>
+</div>
+        <!-- Каталог товаров -->
+        <div class="row g-3" id="products">
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border text-dark" role="status">
+                    <span class="visually-hidden">Загрузка...</span>
+                </div>
+                <p class="mt-2">Загрузка товаров...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Нижняя навигация -->
+    <div class="bottom-nav">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-4">
+                <a href="/" class="bottom-nav-item">
+                    <i class="bi bi-house"></i>
+                    <span>Главная</span>
+                </a>
+            </div>
+            <div class="col-4">
+                <a href="#" class="bottom-nav-item">
+                    <i class="bi bi-search"></i>
+                    <span>Поиск</span>
+                </a>
+            </div>
+            <div class="col-4">
+                <a href="/cart" class="bottom-nav-item">
+                    <i class="bi bi-bag"></i>
+                    <span>Корзина</span>
+                    <span class="position-absolute top-0 start-100 translate-middle badge cart-badge rounded-circle" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+   <!-- Модальное окно товара -->
+<div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="productModalTitle">Название товара</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <img src="" class="img-fluid rounded mb-3" id="productModalImage" alt="">
+                <p class="price fs-5 my-2" id="productModalPrice"></p>
+                <p id="productModalDescription"></p>
+                <div class="d-flex gap-2 mb-3">
+                    <span class="badge badge-category" id="productModalCategory"></span>
+                    <span class="badge badge-category" id="productModalStock"></span>
+                </div>
+
+                <!-- Выбор размера -->
+                <div class="mb-3">
+                    <label class="form-label">Размер:</label>
+                    <div class="size-selector">
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="sizeSelect" id="sizeXS" value="XS" autocomplete="off">
+                            <label class="btn btn-outline-secondary" for="sizeXS">XS</label>
+
+                            <input type="radio" class="btn-check" name="sizeSelect" id="sizeS" value="S" autocomplete="off" checked>
+                            <label class="btn btn-outline-secondary" for="sizeS">S</label>
+
+                            <input type="radio" class="btn-check" name="sizeSelect" id="sizeM" value="M" autocomplete="off">
+                            <label class="btn btn-outline-secondary" for="sizeM">M</label>
+
+                            <input type="radio" class="btn-check" name="sizeSelect" id="sizeL" value="L" autocomplete="off">
+                            <label class="btn btn-outline-secondary" for="sizeL">L</label>
+
+                            <input type="radio" class="btn-check" name="sizeSelect" id="sizeXL" value="XL" autocomplete="off">
+                            <label class="btn btn-outline-secondary" for="sizeXL">XL</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-tg w-100" id="modalAddToCart">
+                    <i class="bi bi-bag-plus"></i> Добавить в корзину
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

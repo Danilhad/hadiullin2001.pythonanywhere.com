@@ -1,0 +1,6 @@
+{
+    "python_version": "3.9",
+    "source_directory": "/home/yourusername/minimal-fashion",
+    "virtualenv_path": "/home/yourusername/.virtualenvs/minimal-fashion",
+    "wsgi_file": "/home/yourusername/minimal-fashion/wsgi.py"
+}
